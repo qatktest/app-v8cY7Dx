@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#c8643c">
+  <meta name="apple-mobile-web-app-title" content="ひとこと日記">
+  <title>ひとこと日記</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>ひとこと日記</h1>
+    <nav>
+      <button type="button" class="ghost" data-panel="filterPanel" aria-expanded="false">絞り込み</button>
+      <button type="button" class="ghost" data-panel="backupPanel" aria-expanded="false">バックアップ</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="backupPanel" class="card" hidden>
+      <h2>バックアップ</h2>
+      <p class="note">データはこの端末のこのブラウザの中だけにあります。ときどき書き出して保管してください。</p>
+      <div class="row">
+        <button type="button" id="exportBtn">JSON書き出し</button>
+        <button type="button" id="importBtn">JSON読み込み</button>
+        <input type="file" id="importInput" accept=".json,application/json" hidden>
+      </div>
+      <p class="note" id="lastBackup"></p>
+    </section>
+
+    <form id="composer" class="card">
+      <p id="editingLabel" class="editing" hidden>投稿を編集中</p>
+      <textarea id="text" rows="4" placeholder="いま何してる？ 子どもの様子は？" aria-label="本文"></textarea>
+
+      <div id="preview" class="preview" hidden>
+        <img id="previewImg" alt="添付する写真">
+        <button type="button" id="removePhoto" aria-label="写真を外す">×</button>
+      </div>
+
+      <div id="selectedTags" class="chips"></div>
+      <div class="row">
+        <input type="text" id="tagInput" placeholder="タグを追加（例：成長）" enterkeyhint="done" autocomplete="off" aria-label="タグ">
+        <button type="button" id="addTagBtn">追加</button>
+      </div>
+      <div id="tagSuggestions" class="chips scroll"></div>
+
+      <details id="dateDetails">
+        <summary>日時を指定する（指定しなければ今）</summary>
+        <input type="datetime-local" id="dateInput" aria-label="投稿の日時">
+      </details>
+
+      <div class="row actions">
+        <label class="button">写真を選ぶ
+          <input type="file" id="photoInput" accept="image/*" class="visually-hidden">
+        </label>
+        <span class="spacer"></span>
+        <button type="button" id="cancelEdit" hidden>キャンセル</button>
+        <button type="submit" id="postBtn" class="primary" disabled>投稿する</button>
+      </div>
+    </form>
+
+    <section id="filterPanel" class="card" hidden>
+      <h2>絞り込み</h2>
+      <div class="row dates">
+        <label>開始日<input type="date" id="fromDate"></label>
+        <label>終了日<input type="date" id="toDate"></label>
+      </div>
+      <p class="note">タグ（複数選ぶと、すべて付いた投稿だけ表示）</p>
+      <div id="filterTags" class="chips"></div>
+      <button type="button" id="clearFilter">条件をクリア</button>
+    </section>
+
+    <p id="filterStatus" class="status" hidden></p>
+    <section id="timeline" aria-label="過去の投稿"></section>
+    <button type="button" id="moreBtn" hidden>もっと見る</button>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+/* 部品ごとの見た目：入力欄まわり、チップ、投稿カード、通知 */
+.row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.spacer { flex: 1; }
+.dates label { flex: 1; min-width: 0; font-size: .8rem; color: var(--sub); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chips:empty { display: none; }
+.chips.scroll { max-height: 82px; overflow-y: auto; }
+.chip { min-height: 34px; padding: 3px 12px; font-size: 14px; }
+.chip.on { background: var(--accent-soft); border-color: var(--accent); }
+
+.preview { position: relative; display: inline-block; margin-top: 8px; }
+.preview img { max-width: 160px; max-height: 160px; border-radius: 10px; display: block; }
+.preview button { position: absolute; top: 4px; right: 4px; min-height: 32px; width: 32px; padding: 0; }
+details { margin-top: 8px; font-size: .85rem; color: var(--sub); }
+details input { margin-top: 6px; color: var(--text); }
+.editing { margin: 0 0 8px; color: var(--accent); font-weight: 600; font-size: .9rem; }
+
+.note { font-size: .8rem; color: var(--sub); margin: 8px 0 0; }
+.status { font-size: .85rem; color: var(--sub); margin: 0 4px 8px; }
+.day { font-size: .85rem; color: var(--sub); margin: 18px 4px 6px; }
+.entry { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 8px; }
+.entry time { font-size: .8rem; color: var(--sub); }
+.entry .body { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.entry img { display: block; max-width: 100%; max-height: 420px; border-radius: 10px; margin-top: 8px; }
+.entry .tools { display: flex; justify-content: flex-end; gap: 4px; }
+.entry .tools button { min-height: 34px; padding: 2px 10px; font-size: 13px; color: var(--sub); border-color: transparent; }
+.empty { text-align: center; color: var(--sub); padding: 32px 0; }
+#moreBtn { display: block; margin: 12px auto; }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: #333; color: #fff; padding: 8px 16px; border-radius: 10px; font-size: .9rem;
+  width: max-content; max-width: 90vw; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+#toast.show { opacity: .95; }
